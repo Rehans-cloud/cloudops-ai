@@ -1,64 +1,123 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>CloudOps AI</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CloudOps AI Dashboard</title>
 
-    <style>
-        body {
-            background: #101827;
-            color: white;
-            font-family: Arial, sans-serif;
-            text-align: center;
-            padding: 60px;
-        }
-
-        .card {
-            background: #1e293b;
-            padding: 30px;
-            border-radius: 12px;
-            max-width: 650px;
-            margin: auto;
-        }
-
-        .status {
-            color: #22c55e;
-            font-size: 24px;
-        }
-
-        button {
-            background: #2563eb;
-            color: white;
-            padding: 12px 24px;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-        }
-    </style>
+    <link rel="stylesheet" href="/static/css/style.css">
 </head>
 
 <body>
-    <div class="card">
-        <h1>☁️ CloudOps AI</h1>
 
-        <h2>Intelligent Cloud Monitoring</h2>
+<div class="layout">
 
-        <p class="status">● Application Online</p>
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <h2>☁ CloudOps AI</h2>
 
-        <p>AI-powered cloud monitoring and troubleshooting platform.</p>
+        <nav>
+            <a class="active" href="#">Dashboard</a>
+            <a href="#metrics">Metrics</a>
+            <a href="#alerts">Alerts</a>
+            <a href="#ai-analysis">AI Analysis</a>
+        </nav>
 
-        <button onclick="checkStatus()">Check Application</button>
+        <div class="sidebar-bottom">
+            <p>Cloud Monitoring</p>
+            <small>Version 1.0</small>
+        </div>
+    </aside>
 
-        <p id="result"></p>
-    </div>
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
 
-    <script>
-        async function checkStatus() {
-            const response = await fetch('/api/status');
-            const data = await response.json();
+        <header class="topbar">
+            <div>
+                <h1>Cloud Monitoring Dashboard</h1>
+                <p>Monitor your cloud infrastructure in real time</p>
+            </div>
 
-            document.getElementById('result').innerText =
-                data.message;
-        }
-    </script>
+            <button id="refreshBtn">↻ Refresh</button>
+        </header>
+
+        <!-- SYSTEM STATUS -->
+        <section class="system-status">
+            <span class="status-dot"></span>
+            <span id="systemStatus">System Operational</span>
+            <span class="updated" id="lastUpdated">Last updated: --</span>
+        </section>
+
+        <!-- METRIC CARDS -->
+        <section class="metrics-grid" id="metrics">
+
+            <div class="metric-card">
+                <p>EC2 Instance</p>
+                <h2 id="instanceStatus">Running</h2>
+                <span class="green">● Healthy</span>
+            </div>
+
+            <div class="metric-card">
+                <p>CPU Utilization</p>
+                <h2 id="cpuValue">--%</h2>
+                <div class="progress">
+                    <div id="cpuBar" class="progress-fill cpu"></div>
+                </div>
+            </div>
+
+            <div class="metric-card">
+                <p>Memory Usage</p>
+                <h2 id="memoryValue">--%</h2>
+                <div class="progress">
+                    <div id="memoryBar" class="progress-fill memory"></div>
+                </div>
+            </div>
+
+            <div class="metric-card">
+                <p>Network In</p>
+                <h2 id="networkValue">-- MB</h2>
+                <span class="subtext">Incoming traffic</span>
+            </div>
+
+        </section>
+
+        <!-- ALERTS -->
+        <section class="panel" id="alerts">
+            <h2>Recent Alerts</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Alert</th>
+                        <th>Severity</th>
+                        <th>Status</th>
+                        <th>Time</th>
+                    </tr>
+                </thead>
+
+                <tbody id="alertsBody">
+                </tbody>
+            </table>
+        </section>
+
+        <!-- AI ANALYSIS -->
+        <section class="panel ai-panel" id="ai-analysis">
+            <h2>✦ AI Troubleshooting</h2>
+
+            <div id="aiResult">
+                <p>No active incident analyzed.</p>
+                <p>AI troubleshooting results will appear here.</p>
+            </div>
+        </section>
+
+        <footer>
+            CloudOps AI • Intelligent Cloud Monitoring
+        </footer>
+
+    </main>
+</div>
+
+<script src="/static/js/dashboard.js"></script>
+
 </body>
 </html>
